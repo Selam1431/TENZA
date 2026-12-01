@@ -1,0 +1,62 @@
+### Environment variables and secrets ###
+.env
+.env.*
+!.env.example
+
+### Maven ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Operating systems ###
+.DS_Store
+Thumbs.db
+
+### Generated receipts ###
+receipts/
+
+### Logs ###
+*.log
+
+### React and Node.js ###
+node_modules/
+dist/
+coverage/
+.vite/
+
+### Python and AI ###
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
