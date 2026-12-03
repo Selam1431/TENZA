@@ -1,0 +1,86 @@
+# Development overrides with live reload:
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build --watch
+# Open http://localhost:5173 (Vite), pgAdmin at http://localhost:5050.
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./backend/src
+          target: /app/src
+
+        - action: rebuild
+          path: ./backend/pom.xml
+
+  ai-service:
+    build:
+      context: ./ai-service
+      target: dev
+
+    develop:
+      watch:
+        - action: sync
+          path: ./ai-service/app
+          target: /app/app
+
+        - action: rebuild
+          path: ./ai-service/requirements.txt
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+
+    environment:
+      API_PROXY_TARGET: http://backend:8080
+
+    ports: !override
+      - "127.0.0.1:5173:5173"
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:5173/ || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+
+        - action: sync
+          path: ./frontend/public
+          target: /app/public
+
+        - action: rebuild
+          path: ./frontend/package.json
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    container_name: tenza-pgadmin
+    restart: unless-stopped
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5050:80"
+
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    networks:
+      - tenza-network
+
+volumes:
+  pgadmin_data:
