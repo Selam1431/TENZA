@@ -26,6 +26,16 @@ public class GlobalExceptionHandler {
     }
 
     // Handle orders that do not exist
+    @ExceptionHandler(ReceiptNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleReceiptNotFound(
+            ReceiptNotFoundException exception
+    ) {
+        return buildErrorResponse(
+                HttpStatus.NOT_FOUND,
+                exception.getMessage()
+        );
+    }
+
     @ExceptionHandler(OrderNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleOrderNotFound(
             OrderNotFoundException exception

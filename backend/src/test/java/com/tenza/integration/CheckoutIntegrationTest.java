@@ -14,6 +14,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -43,6 +44,11 @@ class CheckoutIntegrationTest {
              "garlicKnots":[{"quantity":6}],
              "coffees":[{"cups":2}]}""";
 
+    // Order history and receipts by ID are company-only; these checks run as a signed-in admin.
+    static org.springframework.test.web.servlet.request.RequestPostProcessor admin() {
+        return user("admin").roles("ADMIN");
+    }
+
     @Test
     void checkoutPersistsTaxAndAppearsInHistoryAndReceipts() throws Exception {
         // 12.00 + 1.50 + 0.60 + 1.50 + 1.50 = 17.10 pizza; 3.00 drink; 9.00 knots; 7.00 coffee
@@ -55,19 +61,19 @@ class CheckoutIntegrationTest {
                 .andReturn().getResponse().getContentAsString();
         long id = Long.parseLong(body.replaceAll(".*\"orderId\":(\\d+).*", "$1"));
 
-        mvc.perform(get("/api/orders/" + id))
+        mvc.perform(get("/api/orders/" + id).with(admin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items.length()").value(4))
                 .andExpect(jsonPath("$.totalPrice").value(39.82));
 
-        mvc.perform(get("/api/receipts/" + id))
+        mvc.perform(get("/api/receipts/" + id).with(admin()))
                 .andExpect(content().string(containsString("Crust: Whole Wheat")))
                 .andExpect(content().string(containsString("Ethiopian Coffee")))
                 .andExpect(content().string(containsString("SUBTOTAL: $36.10")))
                 .andExpect(content().string(containsString("SALES TAX (10.30%): $3.72")))
                 .andExpect(content().string(containsString("TOTAL: $39.82")));
 
-        mvc.perform(get("/api/receipts/" + id + "/download"))
+        mvc.perform(get("/api/receipts/" + id + "/download").with(admin()))
                 .andExpect(header().string("Content-Disposition", "attachment; filename=\"TENZA-Order-" + id + ".txt\""));
     }
 
@@ -113,7 +119,7 @@ class CheckoutIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON).content(ORDER))
                 .andExpect(status().isBadRequest());
 
-        mvc.perform(get("/api/orders/999999")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/orders/999999").with(admin())).andExpect(status().isNotFound());
     }
 
     @Test

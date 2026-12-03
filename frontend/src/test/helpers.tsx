@@ -15,7 +15,10 @@ export function mockApi(routes: Record<string, Handler | [number, unknown]>) {
     const method = (init.method ?? "GET").toUpperCase();
     const path = url.replace(/^.*\/api/, "").split("?")[0];
     const headers = Object.fromEntries(Object.entries((init.headers ?? {}) as Record<string, string>).map(([k, v]) => [k.toLowerCase(), v]));
-    calls.push({ method, path, headers, body: init.body ? JSON.parse(String(init.body)) : undefined });
+    const raw = init.body ? String(init.body) : undefined;
+    let body: unknown = raw;
+    try { body = raw ? JSON.parse(raw) : undefined; } catch { /* form-encoded body (admin sign-in) */ }
+    calls.push({ method, path, headers, body });
     const r = routes[`${method} ${path}`];
     if (!r) return json(404, { message: `No mock for ${method} ${path}` });
     if (Array.isArray(r)) return json(r[0], r[1]);

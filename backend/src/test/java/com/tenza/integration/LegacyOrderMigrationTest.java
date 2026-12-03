@@ -16,6 +16,7 @@ import java.sql.Statement;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -54,16 +55,19 @@ class LegacyOrderMigrationTest {
     @Test
     void legacyOrdersSurviveTheUpgradeUnchanged() throws Exception {
         assertThat(jdbc.queryForList("select version from flyway_schema_history order by installed_rank", String.class))
-                .containsExactly("1", "2");
+                .containsExactly("1", "2", "3");
 
-        mvc.perform(get("/api/orders/1"))
+        // Old orders get no guest receipt token, so they stay visible to the company only
+        assertThat(jdbc.queryForObject("select count(*) from orders where receipt_token is not null", Integer.class)).isZero();
+
+        mvc.perform(get("/api/orders/1").with(user("admin").roles("ADMIN")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items.length()").value(3))
                 .andExpect(jsonPath("$.subtotal").value(23.50))
                 .andExpect(jsonPath("$.taxAmount").value(0.00))
                 .andExpect(jsonPath("$.totalPrice").value(23.50));
 
-        mvc.perform(get("/api/receipts/1"))
+        mvc.perform(get("/api/receipts/1").with(user("admin").roles("ADMIN")))
                 .andExpect(content().string(containsString("TOTAL: $23.50")));
 
         // New orders continue the same id sequence

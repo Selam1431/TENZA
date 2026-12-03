@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, StrictMode, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { StoreProvider, useStore } from "./store";
 import { MenuProvider, money } from "./menu";
@@ -9,10 +9,10 @@ import Home from "./pages/Home";
 import Builder from "./pages/Builder";
 import Intelligence from "./pages/Intelligence";
 import { SigPage } from "./pages/Signature";
-import { About, CartDrawer, Checkout, Confirmed, Menu, Orders, Sides } from "./pages/Pages";
+import { About, CartDrawer, Checkout, Confirmed, Menu, Sides } from "./pages/Pages";
 import "./styles.css";
 
-const NAV: [string, string][] = [["menu", "Menu"], ["build", "Build"], ["intelligence", "Intelligence"], ["orders", "Orders"], ["about", "About"]];
+const NAV: [string, string][] = [["menu", "Menu"], ["build", "Build"], ["intelligence", "Intelligence"], ["about", "About"]];
 
 function Nav() {
   const { route, go, cartCount, setCartOpen, cartRef } = useStore();
@@ -42,7 +42,7 @@ function Footer() {
         <p className="foot-wm" aria-hidden>TENZA</p>
         <div className="foot-cols">
           <div><b>Eat</b>{[["menu", "Menu"], ["tibs-supreme", "Tibs Supreme"], ["tsom-garden", "Tsom Garden"], ["build", "Build your own"], ["sides", "Knots, drinks and coffee"]].map(([r, l]) => <button key={r} onClick={() => go(r)}>{l}</button>)}</div>
-          <div><b>Know</b>{[["intelligence", "TENZA Intelligence"], ["orders", "Order history"], ["about", "About TENZA"]].map(([r, l]) => <button key={r} onClick={() => go(r)}>{l}</button>)}</div>
+          <div><b>Know</b>{[["intelligence", "TENZA Intelligence"], ["about", "About TENZA"]].map(([r, l]) => <button key={r} onClick={() => go(r)}>{l}</button>)}</div>
           <div><b>Visit</b><span>Not open yet: TENZA is a student project.</span><button onClick={() => { try { sessionStorage.removeItem("tenza-intro"); } catch { /* */ } location.hash = "home"; location.reload(); }}>Replay the opening</button></div>
         </div>
         <p className="foot-note">Built by Selamawit Gebnanaw. Menu, prices and receipts come from the TENZA backend; nutrition is estimated from USDA FoodData Central. Photography from Unsplash, credited on each image and on the About page.</p>
@@ -65,7 +65,6 @@ function View({ r }: { r: string }) {
     case "sides": return <Sides />;
     case "checkout": return <Checkout />;
     case "confirmed": return <Confirmed />;
-    case "orders": return <Orders />;
     case "intelligence": return <Intelligence />;
     case "about": return <About />;
     default: return <Home />;
@@ -130,4 +129,10 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+// The company's back office lives at /admin. It is loaded only there, and every request it makes is checked by Spring Security.
+const AdminApp = lazy(() => import("./admin/AdminApp"));
+const isAdmin = location.pathname === "/admin" || location.pathname.startsWith("/admin/");
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>{isAdmin ? <Suspense fallback={null}><AdminApp /></Suspense> : <App />}</StrictMode>,
+);

@@ -52,7 +52,7 @@ const load = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(
 const save = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } };
 const uid = () => Math.random().toString(36).slice(2, 10);
 
-export const ROUTES = ["home", "menu", "tibs-supreme", "tsom-garden", "build", "sides", "checkout", "confirmed", "orders", "intelligence", "about"];
+export const ROUTES = ["home", "menu", "tibs-supreme", "tsom-garden", "build", "sides", "checkout", "confirmed", "intelligence", "about"];
 const readHash = () => { const h = location.hash.slice(1); return ROUTES.includes(h) ? h : "home"; };
 
 type CheckoutState = { status: "idle" } | { status: "submitting" } | { status: "error"; error: ApiError };
@@ -83,7 +83,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<string | null>(null);
   const [draft, setDraft] = useState<PizzaConfig | null>(null);
   const [ask, setAsk] = useState<string | null>(null);
-  const [last, setLast] = useState<PlacedOrder | null>(null);
+  // The order just placed in this tab (with its private receipt token), kept for this browser tab only.
+  const [last, setLast] = useState<PlacedOrder | null>(() => { try { const v = sessionStorage.getItem("tenza-last-order"); return v ? JSON.parse(v) : null; } catch { return null; } });
   const [checkoutState, setCheckoutState] = useState<CheckoutState>({ status: "idle" });
   const cartRef = useRef<HTMLButtonElement | null>(null);
   const toastTimer = useRef(0);
@@ -160,6 +161,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       attempt.current = null;
       save("tenza-checkout-attempt", null);
       setLast(placed);
+      try { sessionStorage.setItem("tenza-last-order", JSON.stringify(placed)); } catch { /* storage unavailable */ }
       setCart([]);
       setCheckoutState({ status: "idle" });
       return placed;

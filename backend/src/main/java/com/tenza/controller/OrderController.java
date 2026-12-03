@@ -14,6 +14,9 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -52,12 +55,19 @@ public class OrderController {
         return checkoutService.checkout(request, idempotencyKey);
     }
 
+    // Company-only (see SecurityConfig): complete order history, optionally between two dates
     @GetMapping
-    public List<OrderHistoryResponse> getAllOrders() {
-        return orderHistoryService.getAllOrders();
+    public List<OrderHistoryResponse> getAllOrders(
+            @RequestParam(name = "from", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(name = "to", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to
+    ) {
+        if (from == null && to == null) {
+            return orderHistoryService.getAllOrders();
+        }
+        return orderHistoryService.getOrdersBetween(from, to);
     }
 
-    // Retrieve a specific order
+    // Company-only (see SecurityConfig): retrieve a specific order
     @GetMapping("/{id}")
     public OrderHistoryResponse getOrderById(
             @PathVariable("id") Long id

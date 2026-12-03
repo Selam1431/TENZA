@@ -12,7 +12,9 @@ public record CheckoutResponse(
         BigDecimal taxRate,
         BigDecimal taxAmount,
         BigDecimal totalPrice,
-        String message
+        String message,
+        // Private link to this order's receipt; the only way a guest can open it again
+        String receiptToken
 ) {
     public CheckoutResponse {
         items = List.copyOf(items);

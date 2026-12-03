@@ -4,10 +4,11 @@ import { Mag, Reveal, Words } from "../motion";
 import { type Item, useStore, MAX_KNOTS } from "../store";
 import { api } from "../api/client";
 import { useApi } from "../api/hooks";
-import type { PlacedOrder, SigType } from "../api/types";
+import type { SigType } from "../api/types";
 import { money, signature, signatureConfig, useMenu } from "../menu";
 import { PHOTOS, SIG_ROUTE, SIG_TEXT } from "../content";
 import { Loading, Problem } from "../shared";
+import { printReceipt } from "../printReceipt";
 import { CoffeeCard } from "./Home";
 
 /* ---------- Menu ---------- */
@@ -189,18 +190,20 @@ export function Checkout() {
   );
 }
 
-/* ---------- Receipts and orders ---------- */
-export function Receipt({ id }: { id: number }) {
-  const q = useApi((signal) => api.receipt(id, signal), String(id));
+/* ---------- Receipt for the order just placed ---------- */
+export function Receipt({ token, id }: { token: string; id: number }) {
+  const q = useApi((signal) => api.guestReceipt(token, signal), token);
   const [copied, setCopied] = useState(false);
   if (q.status === "error") return <Problem title="The receipt didn't load." retry={q.reload}>{q.error.message}</Problem>;
   if (!q.data) return <Loading>Printing the receipt</Loading>;
+  const text = q.data.receipt;
   return (
     <div className="receipt">
-      <pre aria-label={`Receipt for order ${id}`}>{q.data}</pre>
+      <pre aria-label={`Receipt for order ${id}`}>{text}</pre>
       <div className="row-links">
-        <a className="link" href={api.receiptDownloadUrl(id)} download={`TENZA-Order-${id}.txt`}>Download receipt</a>
-        <button className="link" onClick={() => navigator.clipboard?.writeText(q.data!).then(() => setCopied(true), () => setCopied(false))}>{copied ? "Receipt copied" : "Copy receipt"}</button>
+        <a className="link" href={api.guestReceiptDownloadUrl(token)} download={`TENZA-Order-${id}.txt`}>Download receipt</a>
+        <button className="link" onClick={() => printReceipt(text, `TENZA order ${id}`)}>Print receipt</button>
+        <button className="link" onClick={() => navigator.clipboard?.writeText(text).then(() => setCopied(true), () => setCopied(false))}>{copied ? "Receipt copied" : "Copy receipt"}</button>
       </div>
     </div>
   );
@@ -208,7 +211,7 @@ export function Receipt({ id }: { id: number }) {
 
 export function Confirmed() {
   const { last, go } = useStore();
-  if (!last) return <div className="page wrap narrow"><header className="page-head"><h1 className="h1">No new order</h1><p className="lede">Your past orders and their receipts are in your order history.</p></header><Mag onClick={() => go("orders")}>Order history</Mag></div>;
+  if (!last) return <div className="page wrap narrow"><header className="page-head"><h1 className="h1">No new order</h1><p className="lede">Your receipt appears here right after you place an order.</p></header><Mag onClick={() => go("menu")}>Continue shopping</Mag></div>;
   return (
     <div className="page confirm">
       <Photo k="E" className="cf-ph" parallax={50} reveal={false} credit={false} />
@@ -216,42 +219,12 @@ export function Confirmed() {
         <div className="cf-copy">
           <Words as="h1" className="h1" text="It's in the oven." />
           <p className="lede">Order {last.orderId} is placed: {money(last.totalPrice)} including {money(last.taxAmount)} sales tax.</p>
-          <div className="row-ctas"><Mag variant="ghost" onClick={() => go("orders")}>Order history</Mag><Mag variant="ghost" onClick={() => go("home")}>Back to the start</Mag></div>
+          <div className="row-ctas"><Mag onClick={() => go("menu")}>Continue shopping</Mag></div>
         </div>
-        <Receipt id={last.orderId} />
+        {last.receiptToken
+          ? <Receipt token={last.receiptToken} id={last.orderId} />
+          : <p className="receipt-note">Your order is saved. Ask at the counter for a copy of the receipt.</p>}
       </div>
-    </div>
-  );
-}
-
-export function Orders() {
-  const q = useApi((signal) => api.orders(signal), "orders");
-  const [open, setOpen] = useState<number | null>(null);
-  const orders: PlacedOrder[] = q.data ? [...q.data].sort((a, b) => b.orderId - a.orderId) : [];
-  const shown = open ?? orders[0]?.orderId ?? null;
-  return (
-    <div className="page wrap">
-      <header className="page-head"><Words as="h1" className="h1" text="Order history" /><p className="lede">Every order placed at TENZA, newest first, with its receipt.</p></header>
-      {q.status === "error" ? <Problem title="Order history didn't load." retry={q.reload}>{q.error.message}</Problem>
-        : !q.data ? <Loading>Finding your orders</Loading>
-        : !orders.length ? <div className="empty"><p className="h3">No orders yet.</p><p>Orders you place show up here with their receipts.</p></div>
-        : (
-          <div className="orders">
-            <ol className="olist">
-              {orders.map((x) => (
-                <li key={x.orderId} className={shown === x.orderId ? "on" : ""}>
-                  <button onClick={() => setOpen(x.orderId)} aria-pressed={shown === x.orderId}>
-                    <b>Order {x.orderId}</b>
-                    <span>{new Date(x.orderDateTime).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</span>
-                    <span>{x.items.map((i) => i.name).join(", ")}</span>
-                    <em>{money(x.totalPrice)}</em>
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <div className="o-receipt">{shown != null && <Receipt id={shown} />}</div>
-          </div>
-        )}
     </div>
   );
 }

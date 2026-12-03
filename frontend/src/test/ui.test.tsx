@@ -3,7 +3,8 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MenuProvider, signatureConfig, StaticMenu } from "../menu";
 import { StoreProvider, type Item } from "../store";
-import { Checkout, Orders } from "../pages/Pages";
+import { Checkout, Confirmed } from "../pages/Pages";
+import { ROUTES } from "../store";
 import Builder from "../pages/Builder";
 import Intelligence from "../pages/Intelligence";
 import { json, MENU, mockApi } from "./helpers";
@@ -104,11 +105,32 @@ describe("menu loading", () => {
   });
 });
 
-describe("order history", () => {
-  it("has a friendly empty state", async () => {
-    mockApi({ "GET /orders": () => [] });
-    wrap(<Orders />);
-    expect(await screen.findByText("No orders yet.")).toBeInTheDocument();
+describe("customer receipt", () => {
+  const TOKEN = "Q2hlY2tvdXQtdG9rZW4tZm9yLW9yZGVyLTQxLXRlc3Rz";
+  const RECEIPT = "TENZA\nOrder ID: 41\nTsom Garden\nSUBTOTAL: $16.50\nSALES TAX (10.30%): $1.70\nTOTAL: $18.20";
+
+  it("shows only the new order's receipt, fetched with its private token", async () => {
+    sessionStorage.setItem("tenza-last-order", JSON.stringify({ ...PLACED, receiptToken: TOKEN }));
+    const { calls } = mockApi({ [`GET /guest/receipts/${TOKEN}`]: () => ({ order: PLACED, receipt: RECEIPT }) });
+    wrap(<Confirmed />);
+    expect(await screen.findByLabelText("Receipt for order 41")).toHaveTextContent("TOTAL: $18.20");
+    expect(screen.getByRole("link", { name: "Download receipt" })).toHaveAttribute("href", `/api/guest/receipts/${TOKEN}/download`);
+    expect(screen.getByRole("button", { name: "Print receipt" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Continue shopping/ })).toBeInTheDocument();
+    expect(calls.map((c) => c.path)).toEqual([`/guest/receipts/${TOKEN}`]);
+    expect(screen.queryByText(/Order history/)).not.toBeInTheDocument();
+  });
+
+  it("never asks for other orders when there is no new one", () => {
+    const { calls } = mockApi({});
+    wrap(<Confirmed />);
+    expect(screen.getByText("No new order")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Continue shopping/ })).toBeInTheDocument();
+    expect(calls).toHaveLength(0);
+  });
+
+  it("has no public order-history page", () => {
+    expect(ROUTES).not.toContain("orders");
   });
 });
 

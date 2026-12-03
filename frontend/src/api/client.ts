@@ -1,5 +1,5 @@
 import type {
-  AiStatus, ChatRequest, ChatResponse, MenuResponse, NutritionReport, OrderQuote, OrderRequest,
+  AiStatus, ChatRequest, ChatResponse, GuestReceipt, MenuResponse, NutritionReport, OrderQuote, OrderRequest,
   PizzaConfig, PizzaQuote, PlacedOrder, RecommendationRequest, RecommendationResponse,
 } from "./types";
 
@@ -68,10 +68,9 @@ export const api = {
   /** The Idempotency-Key makes a retried or double-clicked checkout return the same order instead of a second one. */
   checkout: (order: OrderRequest, idempotencyKey: string) =>
     request<PlacedOrder>("/orders/checkout", { method: "POST", body: order, headers: { "Idempotency-Key": idempotencyKey }, timeoutMs: 20000 }),
-  orders: (signal?: AbortSignal) => request<PlacedOrder[]>("/orders", { signal }),
-  order: (id: number, signal?: AbortSignal) => request<PlacedOrder>(`/orders/${id}`, { signal }),
-  receipt: (id: number, signal?: AbortSignal) => request<string>(`/receipts/${id}`, { signal, text: true }),
-  receiptDownloadUrl: (id: number) => `${BASE}/receipts/${id}/download`,
+  /** A customer's own receipt, opened with the private token from checkout. Order history is company-only (/admin). */
+  guestReceipt: (token: string, signal?: AbortSignal) => request<GuestReceipt>(`/guest/receipts/${encodeURIComponent(token)}`, { signal }),
+  guestReceiptDownloadUrl: (token: string) => `${BASE}/guest/receipts/${encodeURIComponent(token)}/download`,
 
   aiStatus: (signal?: AbortSignal) => request<AiStatus>("/ai/status", { signal, timeoutMs: 5000 }),
   nutrition: (pizza: PizzaConfig, signal?: AbortSignal) => request<NutritionReport>("/ai/nutrition", { method: "POST", body: pizza, signal, timeoutMs: 20000 }),

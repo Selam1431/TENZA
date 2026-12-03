@@ -2,7 +2,9 @@ package com.tenza.web;
 
 import com.tenza.ai.AiServiceClient;
 import com.tenza.ai.AiSuggestionValidator;
+import com.tenza.config.SecurityConfig;
 import com.tenza.config.TenzaProperties;
+import com.tenza.security.LoginAttemptLimiter;
 import com.tenza.controller.AiController;
 import com.tenza.exception.AiServiceUnavailableException;
 import com.tenza.service.MenuService;
@@ -35,7 +37,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /** The AI may suggest anything; only real, priced menu items get through. */
 @WebMvcTest(AiController.class)
-@Import({AiSuggestionValidator.class, OrderService.class, PizzaService.class, MenuService.class, TaxService.class})
+@Import({AiSuggestionValidator.class, OrderService.class, PizzaService.class, MenuService.class, TaxService.class,
+        SecurityConfig.class, LoginAttemptLimiter.class})
 @EnableConfigurationProperties(TenzaProperties.class)
 @TestPropertySource(properties = {
         "tenza.tax.rate=0.1030", "tenza.tax.jurisdiction=Test", "tenza.coffee.price=3.50",

@@ -1,5 +1,6 @@
 package com.tenza.entity;
 
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -44,11 +45,16 @@ public class OrderEntity {
     @Column(length = 64, unique = true)
     private String idempotencyKey;
 
+    // Unguessable token that lets a guest open only their own receipt (null for orders placed before V3)
+    @Column(length = 64, unique = true)
+    private String receiptToken;
+
     @OneToMany(
             mappedBy = "order",
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
+    @OrderBy("id ASC") // items always in the order they were rung up, on every screen and receipt
     private List<OrderItemEntity> items = new ArrayList<>();
 
     protected OrderEntity() {
@@ -95,6 +101,14 @@ public class OrderEntity {
 
     public String getIdempotencyKey() {
         return idempotencyKey;
+    }
+
+    public String getReceiptToken() {
+        return receiptToken;
+    }
+
+    public void setReceiptToken(String receiptToken) {
+        this.receiptToken = receiptToken;
     }
 
     public List<OrderItemEntity> getItems() {

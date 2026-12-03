@@ -59,7 +59,9 @@ export interface OrderRequest {
 export interface OrderLine { name: string; description: string; price: number }
 export interface Totals { subtotal: number; taxRate: number; taxAmount: number; totalPrice: number }
 export interface OrderQuote extends Totals { items: OrderLine[] }
-export interface PlacedOrder extends Totals { orderId: number; orderDateTime: string; items: OrderLine[]; message?: string }
+/** receiptToken is returned once, at checkout: it is the customer's private key to their own receipt. */
+export interface PlacedOrder extends Totals { orderId: number; orderDateTime: string; items: OrderLine[]; message?: string; receiptToken?: string }
+export interface GuestReceipt { order: PlacedOrder; receipt: string }
 export interface PizzaQuote { name: string; description: string; price: number }
 
 // ---------- AI service (forwarded by Spring Boot under /api/ai) ----------
