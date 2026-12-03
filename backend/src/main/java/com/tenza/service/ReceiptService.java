@@ -22,8 +22,11 @@ public class ReceiptService {
 
     public String generateReceipt(Long orderId) {
 
-        OrderHistoryResponse order =
-                orderHistoryService.getOrderById(orderId);
+        return formatReceipt(orderHistoryService.getOrderById(orderId));
+    }
+
+    // Receipt text for an order that has already been loaded (used for guest receipts)
+    public String formatReceipt(OrderHistoryResponse order) {
 
         StringBuilder receipt = new StringBuilder();
 

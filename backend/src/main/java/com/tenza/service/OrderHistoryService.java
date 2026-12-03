@@ -12,6 +12,9 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.tenza.exception.ReceiptNotFoundException;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -44,6 +47,27 @@ public class OrderHistoryService {
                 );
 
         return toOrderHistoryResponse(order);
+    }
+
+    // Orders placed between two dates (inclusive), newest first, for the admin dashboard
+    public List<OrderHistoryResponse> getOrdersBetween(LocalDate from, LocalDate to) {
+        AdminStatsService.DateRange range = AdminStatsService.DateRange.of(from, to);
+        return orderRepository
+                .findPlacedBetween(range.start(), range.endExclusive())
+                .stream()
+                .map(this::toOrderHistoryResponse)
+                .toList();
+    }
+
+    // The single order that belongs to a guest's receipt token. Unknown tokens look exactly like missing orders.
+    public OrderHistoryResponse getOrderByReceiptToken(String token) {
+        if (!ReceiptTokens.isWellFormed(token)) {
+            throw new ReceiptNotFoundException();
+        }
+        return orderRepository
+                .findByReceiptToken(token)
+                .map(this::toOrderHistoryResponse)
+                .orElseThrow(ReceiptNotFoundException::new);
     }
 
     // Convert database entity into response DTO

@@ -1,0 +1,609 @@
+{
+ "_about": {
+  "source": "USDA FoodData Central, SR Legacy (April 2018 release). Values per 100 g, looked up by FDC ID in usda_foods.json.",
+  "portions": "Grams are TENZA portion assumptions for a 12-inch (MEDIUM) pizza. Other sizes scale by area: (inches/12)^2. \"Extra\" doubles a topping.",
+  "slices": {
+   "PERSONAL": 4,
+   "MEDIUM": 8,
+   "LARGE": 12
+  },
+  "limitations": "Estimates only. Real values depend on recipes, suppliers and how a pizza is made. Dietary flags describe typical ingredients and are not allergen guarantees."
+ },
+ "items": {
+  "crust:THIN": {
+   "kind": "crust",
+   "components": [
+    {
+     "fdcId": 174913,
+     "grams": 170
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [
+    "gluten"
+   ],
+   "note": "Baked Italian bread used as a proxy for thin pizza crust"
+  },
+  "crust:REGULAR": {
+   "kind": "crust",
+   "components": [
+    {
+     "fdcId": 174913,
+     "grams": 280
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [
+    "gluten"
+   ],
+   "note": "Baked Italian bread used as a proxy for hand-stretched crust"
+  },
+  "crust:THICK": {
+   "kind": "crust",
+   "components": [
+    {
+     "fdcId": 174913,
+     "grams": 380
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [
+    "gluten"
+   ],
+   "note": "Baked Italian bread used as a proxy for thick crust"
+  },
+  "crust:WHOLE_WHEAT": {
+   "kind": "crust",
+   "components": [
+    {
+     "fdcId": 172688,
+     "grams": 280
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [
+    "gluten"
+   ],
+   "note": "Commercial whole-wheat bread used as a proxy for whole-wheat crust"
+  },
+  "crust:CAULIFLOWER": {
+   "kind": "crust",
+   "components": [
+    {
+     "fdcId": 169986,
+     "grams": 300
+    },
+    {
+     "fdcId": 171287,
+     "grams": 50
+    },
+    {
+     "fdcId": 170847,
+     "grams": 60
+    },
+    {
+     "fdcId": 171247,
+     "grams": 15
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "egg",
+    "dairy"
+   ],
+   "note": "Typical home recipe: cauliflower, egg, part-skim mozzarella, parmesan. Not vegan."
+  },
+  "extra:STUFFED_CRUST": {
+   "kind": "extra",
+   "components": [
+    {
+     "fdcId": 171244,
+     "grams": 90
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ]
+  },
+  "sauce:MARINARA": {
+   "kind": "sauce",
+   "components": [
+    {
+     "fdcId": 171192,
+     "grams": 120
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "sauce:ALFREDO": {
+   "kind": "sauce",
+   "components": [
+    {
+     "fdcId": 170859,
+     "grams": 60
+    },
+    {
+     "fdcId": 171247,
+     "grams": 15
+    },
+    {
+     "fdcId": 173410,
+     "grams": 10
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ],
+   "note": "Modeled as heavy cream, parmesan and butter"
+  },
+  "sauce:PESTO": {
+   "kind": "sauce",
+   "components": [
+    {
+     "fdcId": 171579,
+     "grams": 50
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy",
+    "tree_nuts"
+   ],
+   "note": "Ready-to-serve pesto usually contains cheese and nuts"
+  },
+  "sauce:BBQ": {
+   "kind": "sauce",
+   "components": [
+    {
+     "fdcId": 174523,
+     "grams": 80
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [],
+   "note": "Some barbecue sauces contain Worcestershire (anchovy), so it is not marked vegan"
+  },
+  "sauce:BUFFALO": {
+   "kind": "sauce",
+   "components": [
+    {
+     "fdcId": 174527,
+     "grams": 50
+    },
+    {
+     "fdcId": 173410,
+     "grams": 15
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ],
+   "note": "Modeled as hot pepper sauce with butter"
+  },
+  "sauce:OLIVE_OIL": {
+   "kind": "sauce",
+   "components": [
+    {
+     "fdcId": 171413,
+     "grams": 15
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "side:RED_PEPPER": {
+   "kind": "side",
+   "components": [
+    {
+     "fdcId": 170932,
+     "grams": 1
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "side:PARMESAN": {
+   "kind": "side",
+   "components": [
+    {
+     "fdcId": 171247,
+     "grams": 10
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ]
+  },
+  "topping:Pepperoni": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 174575,
+     "grams": 45
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": [
+    "pork",
+    "beef"
+   ]
+  },
+  "topping:Sausage": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 174586,
+     "grams": 85
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": [
+    "pork"
+   ]
+  },
+  "topping:Ham": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 173864,
+     "grams": 70
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": [
+    "pork"
+   ]
+  },
+  "topping:Bacon": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 167914,
+     "grams": 40
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": [
+    "pork"
+   ]
+  },
+  "topping:Chicken": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 171477,
+     "grams": 90
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": []
+  },
+  "topping:Meatball": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 171638,
+     "grams": 90
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": [
+    "beef",
+    "pork",
+    "egg",
+    "dairy",
+    "gluten"
+   ]
+  },
+  "topping:Seasoned Beef": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 174034,
+     "grams": 100
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": [
+    "beef"
+   ],
+   "note": "85% lean ground beef, pan-browned; seasoning adds negligible calories"
+  },
+  "topping:Mozzarella": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 170846,
+     "grams": 140
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ]
+  },
+  "topping:Parmesan": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 171247,
+     "grams": 20
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ]
+  },
+  "topping:Ricotta": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 170851,
+     "grams": 90
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ]
+  },
+  "topping:Goat Cheese": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 173435,
+     "grams": 50
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ]
+  },
+  "topping:Feta": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 173420,
+     "grams": 50
+    }
+   ],
+   "vegan": false,
+   "vegetarian": true,
+   "contains": [
+    "dairy"
+   ]
+  },
+  "topping:Onions": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 170000,
+     "grams": 50
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Red Onions": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 170000,
+     "grams": 50
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [],
+   "note": "USDA raw onion values"
+  },
+  "topping:Mushrooms": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 169251,
+     "grams": 70
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Bell Peppers": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 170427,
+     "grams": 60
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Olives": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 169094,
+     "grams": 35
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Tomatoes": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 170457,
+     "grams": 80
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Cherry Tomatoes": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 170457,
+     "grams": 70
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [],
+   "note": "USDA red tomato values; cherry tomatoes are nutritionally similar"
+  },
+  "topping:Spinach": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 168462,
+     "grams": 40
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Basil": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 172232,
+     "grams": 4
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Pineapple": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 169124,
+     "grams": 80
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Anchovies": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 174183,
+     "grams": 25
+    }
+   ],
+   "vegan": false,
+   "vegetarian": false,
+   "contains": [
+    "fish"
+   ]
+  },
+  "topping:Rosemary": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 173473,
+     "grams": 2
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Berbere": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 171319,
+     "grams": 4
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [],
+   "note": "USDA has no berbere entry; chili powder (a blend of chili and spices) is used as the closest proxy"
+  },
+  "topping:Seasoned Tofu": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 172475,
+     "grams": 110
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": [
+    "soy"
+   ],
+   "note": "Firm tofu; seasoning adds negligible calories"
+  },
+  "topping:Lentils": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 172421,
+     "grams": 80
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  },
+  "topping:Chickpeas": {
+   "kind": "topping",
+   "components": [
+    {
+     "fdcId": 173757,
+     "grams": 80
+    }
+   ],
+   "vegan": true,
+   "vegetarian": true,
+   "contains": []
+  }
+ }
+}

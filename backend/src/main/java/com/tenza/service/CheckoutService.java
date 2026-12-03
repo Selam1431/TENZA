@@ -65,6 +65,7 @@ public class CheckoutService {
                         calculated.totalPrice(),
                         key
                 );
+                entity.setReceiptToken(ReceiptTokens.newToken());
                 calculated.items().forEach(item -> entity.addItem(
                         new OrderItemEntity(item.name(), item.description(), item.price())
                 ));
@@ -106,7 +107,8 @@ public class CheckoutService {
                 order.getTaxRate(),
                 order.getTaxAmount(),
                 order.getTotalPrice(),
-                message
+                message,
+                order.getReceiptToken()
         );
     }
 }

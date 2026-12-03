@@ -1,0 +1,129 @@
+# TENZA full stack. Start with:  docker compose up --build
+# Secrets and settings come from .env (copy .env.example). Only the website is published to the host.
+services:
+
+  database:
+    image: postgres:17
+    container_name: tenza-database
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - tenza_data:/var/lib/postgresql/data
+
+    networks:
+      - tenza-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: tenza-backend
+    restart: unless-stopped
+
+    # Published on localhost only, for Swagger UI (http://localhost:8080/swagger-ui.html) and API testing.
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/${DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      TENZA_TAX_RATE: ${TENZA_TAX_RATE:-0.1030}
+      TENZA_TAX_JURISDICTION: ${TENZA_TAX_JURISDICTION:-Bellevue, WA}
+      TENZA_COFFEE_PRICE: ${TENZA_COFFEE_PRICE:-3.50}
+      TENZA_CORS_ORIGINS: ${TENZA_CORS_ORIGINS:-http://localhost:5173}
+      AI_SERVICE_URL: http://ai-service:8000
+      AI_SERVICE_CONNECT_TIMEOUT: ${AI_SERVICE_CONNECT_TIMEOUT:-3s}
+      AI_SERVICE_READ_TIMEOUT: ${AI_SERVICE_READ_TIMEOUT:-270s}
+      # Company admin dashboard (/admin). Set these in .env; with no password, admin sign-in stays off.
+      TENZA_ADMIN_USERNAME: ${TENZA_ADMIN_USERNAME:-admin}
+      TENZA_ADMIN_PASSWORD: ${TENZA_ADMIN_PASSWORD:-}
+      TENZA_ADMIN_PASSWORD_HASH: ${TENZA_ADMIN_PASSWORD_HASH:-}
+      TENZA_COOKIE_SECURE: ${TENZA_COOKIE_SECURE:-false}
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /actuator/health/readiness HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q UP <&3'"]
+      interval: 10s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+
+    networks:
+      - tenza-network
+
+  ai-service:
+    build:
+      context: ./ai-service
+      target: runtime
+
+    container_name: tenza-ai
+    restart: unless-stopped
+
+    # Not published: only the backend talks to it.
+    environment:
+      BACKEND_URL: http://backend:8080
+      AI_LLM_PROVIDER: ${AI_LLM_PROVIDER:-ollama}
+      AI_LLM_MODEL: ${AI_LLM_MODEL:-llama3.2:3b}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_LLM_TIMEOUT_SECONDS: ${AI_LLM_TIMEOUT_SECONDS:-30}
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    networks:
+      - tenza-network
+
+  frontend:
+    build:
+      context: ./frontend
+      target: runtime
+
+    container_name: tenza-frontend
+    restart: unless-stopped
+
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - tenza-network
+
+  # Optional: run Ollama in Docker instead of on your computer.
+  #   docker compose --profile ollama up --build   and set OLLAMA_URL=http://ollama:11434 in .env
+  ollama:
+    image: ollama/ollama:latest
+    container_name: tenza-ollama
+    profiles: ["ollama"]
+    restart: unless-stopped
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - tenza-network
+
+volumes:
+  tenza_data:
+  ollama_models:
+
+networks:
+  tenza-network:
+    driver: bridge

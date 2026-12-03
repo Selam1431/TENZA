@@ -1,0 +1,568 @@
+{
+ "167914": {
+  "description": "Pork, cured, bacon, cooked, baked",
+  "fdcId": 167914,
+  "per100g": {
+   "carbs_g": 1.35,
+   "fat_g": 43.27,
+   "fiber_g": 0.0,
+   "kcal": 548.0,
+   "protein_g": 35.73,
+   "saturated_fat_g": 14.187,
+   "sodium_mg": 2193.0,
+   "sugar_g": 0.0
+  }
+ },
+ "168462": {
+  "description": "Spinach, raw",
+  "fdcId": 168462,
+  "per100g": {
+   "carbs_g": 3.63,
+   "fat_g": 0.39,
+   "fiber_g": 2.2,
+   "kcal": 23.0,
+   "protein_g": 2.86,
+   "saturated_fat_g": 0.063,
+   "sodium_mg": 79.0,
+   "sugar_g": 0.42
+  }
+ },
+ "169094": {
+  "description": "Olives, ripe, canned (small-extra large)",
+  "fdcId": 169094,
+  "per100g": {
+   "carbs_g": 6.04,
+   "fat_g": 10.9,
+   "fiber_g": 1.6,
+   "kcal": 116.0,
+   "protein_g": 0.84,
+   "saturated_fat_g": 2.279,
+   "sodium_mg": 735.0,
+   "sugar_g": 0.0
+  }
+ },
+ "169124": {
+  "description": "Pineapple, raw, all varieties",
+  "fdcId": 169124,
+  "per100g": {
+   "carbs_g": 13.12,
+   "fat_g": 0.12,
+   "fiber_g": 1.4,
+   "kcal": 50.0,
+   "protein_g": 0.54,
+   "saturated_fat_g": 0.009,
+   "sodium_mg": 1.0,
+   "sugar_g": 9.85
+  }
+ },
+ "169251": {
+  "description": "Mushrooms, white, raw",
+  "fdcId": 169251,
+  "per100g": {
+   "carbs_g": 3.26,
+   "fat_g": 0.34,
+   "fiber_g": 1.0,
+   "kcal": 22.0,
+   "protein_g": 3.09,
+   "saturated_fat_g": 0.05,
+   "sodium_mg": 5.0,
+   "sugar_g": 1.98
+  }
+ },
+ "169986": {
+  "description": "Cauliflower, raw",
+  "fdcId": 169986,
+  "per100g": {
+   "carbs_g": 4.97,
+   "fat_g": 0.28,
+   "fiber_g": 2.0,
+   "kcal": 25.0,
+   "protein_g": 1.92,
+   "saturated_fat_g": 0.13,
+   "sodium_mg": 30.0,
+   "sugar_g": 1.91
+  }
+ },
+ "170000": {
+  "description": "Onions, raw",
+  "fdcId": 170000,
+  "per100g": {
+   "carbs_g": 9.34,
+   "fat_g": 0.1,
+   "fiber_g": 1.7,
+   "kcal": 40.0,
+   "protein_g": 1.1,
+   "saturated_fat_g": 0.042,
+   "sodium_mg": 4.0,
+   "sugar_g": 4.24
+  }
+ },
+ "170427": {
+  "description": "Peppers, sweet, green, raw",
+  "fdcId": 170427,
+  "per100g": {
+   "carbs_g": 4.64,
+   "fat_g": 0.17,
+   "fiber_g": 1.7,
+   "kcal": 20.0,
+   "protein_g": 0.86,
+   "saturated_fat_g": 0.058,
+   "sodium_mg": 3.0,
+   "sugar_g": 2.4
+  }
+ },
+ "170457": {
+  "description": "Tomatoes, red, ripe, raw, year round average",
+  "fdcId": 170457,
+  "per100g": {
+   "carbs_g": 3.89,
+   "fat_g": 0.2,
+   "fiber_g": 1.2,
+   "kcal": 18.0,
+   "protein_g": 0.88,
+   "saturated_fat_g": 0.028,
+   "sodium_mg": 5.0,
+   "sugar_g": 2.63
+  }
+ },
+ "170846": {
+  "description": "Cheese, mozzarella, whole milk, low moisture",
+  "fdcId": 170846,
+  "per100g": {
+   "carbs_g": 2.47,
+   "fat_g": 24.64,
+   "fiber_g": 0.0,
+   "kcal": 318.0,
+   "protein_g": 21.6,
+   "saturated_fat_g": 15.561,
+   "sodium_mg": 710.0,
+   "sugar_g": 1.01
+  }
+ },
+ "170847": {
+  "description": "Cheese, mozzarella, part skim milk",
+  "fdcId": 170847,
+  "per100g": {
+   "carbs_g": 2.77,
+   "fat_g": 15.92,
+   "fiber_g": 0.0,
+   "kcal": 254.0,
+   "protein_g": 24.26,
+   "saturated_fat_g": 10.114,
+   "sodium_mg": 619.0,
+   "sugar_g": 1.13
+  }
+ },
+ "170851": {
+  "description": "Cheese, ricotta, whole milk",
+  "fdcId": 170851,
+  "per100g": {
+   "carbs_g": 7.27,
+   "fat_g": 10.18,
+   "fiber_g": 0.0,
+   "kcal": 150.0,
+   "protein_g": 7.54,
+   "saturated_fat_g": 6.42,
+   "sodium_mg": 110.0,
+   "sugar_g": 0.27
+  }
+ },
+ "170859": {
+  "description": "Cream, fluid, heavy whipping",
+  "fdcId": 170859,
+  "per100g": {
+   "carbs_g": 2.84,
+   "fat_g": 36.08,
+   "fiber_g": 0.0,
+   "kcal": 340.0,
+   "protein_g": 2.84,
+   "saturated_fat_g": 23.032,
+   "sodium_mg": 27.0,
+   "sugar_g": 2.92
+  }
+ },
+ "170932": {
+  "description": "Spices, pepper, red or cayenne",
+  "fdcId": 170932,
+  "per100g": {
+   "carbs_g": 56.63,
+   "fat_g": 17.27,
+   "fiber_g": 27.2,
+   "kcal": 318.0,
+   "protein_g": 12.01,
+   "saturated_fat_g": 3.26,
+   "sodium_mg": 30.0,
+   "sugar_g": 10.34
+  }
+ },
+ "171192": {
+  "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+  "fdcId": 171192,
+  "per100g": {
+   "carbs_g": 7.43,
+   "fat_g": 1.61,
+   "fiber_g": 1.8,
+   "kcal": 50.0,
+   "protein_g": 1.39,
+   "saturated_fat_g": 0.218,
+   "sodium_mg": 437.0,
+   "sugar_g": 4.91
+  }
+ },
+ "171244": {
+  "description": "Cheese, mozzarella, low moisture, part-skim",
+  "fdcId": 171244,
+  "per100g": {
+   "carbs_g": 5.58,
+   "fat_g": 19.78,
+   "fiber_g": 0.0,
+   "kcal": 295.0,
+   "protein_g": 23.75,
+   "saturated_fat_g": 11.295,
+   "sodium_mg": 666.0,
+   "sugar_g": 1.9
+  }
+ },
+ "171247": {
+  "description": "Cheese, parmesan, grated",
+  "fdcId": 171247,
+  "per100g": {
+   "carbs_g": 13.91,
+   "fat_g": 27.84,
+   "fiber_g": 0.0,
+   "kcal": 420.0,
+   "protein_g": 28.42,
+   "saturated_fat_g": 15.371,
+   "sodium_mg": 1804.0,
+   "sugar_g": 0.07
+  }
+ },
+ "171287": {
+  "description": "Egg, whole, raw, fresh",
+  "fdcId": 171287,
+  "per100g": {
+   "carbs_g": 0.72,
+   "fat_g": 9.51,
+   "fiber_g": 0.0,
+   "kcal": 143.0,
+   "protein_g": 12.56,
+   "saturated_fat_g": 3.126,
+   "sodium_mg": 142.0,
+   "sugar_g": 0.37
+  }
+ },
+ "171319": {
+  "description": "Spices, chili powder",
+  "fdcId": 171319,
+  "per100g": {
+   "carbs_g": 49.7,
+   "fat_g": 14.28,
+   "fiber_g": 34.8,
+   "kcal": 282.0,
+   "protein_g": 13.46,
+   "saturated_fat_g": 2.462,
+   "sodium_mg": 2867.0,
+   "sugar_g": 7.19
+  }
+ },
+ "171413": {
+  "description": "Oil, olive, salad or cooking",
+  "fdcId": 171413,
+  "per100g": {
+   "carbs_g": 0.0,
+   "fat_g": 100.0,
+   "fiber_g": 0.0,
+   "kcal": 884.0,
+   "protein_g": 0.0,
+   "saturated_fat_g": 13.808,
+   "sodium_mg": 2.0,
+   "sugar_g": 0.0
+  }
+ },
+ "171477": {
+  "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+  "fdcId": 171477,
+  "per100g": {
+   "carbs_g": 0.0,
+   "fat_g": 3.57,
+   "fiber_g": 0.0,
+   "kcal": 165.0,
+   "protein_g": 31.02,
+   "saturated_fat_g": 1.01,
+   "sodium_mg": 74.0,
+   "sugar_g": 0.0
+  }
+ },
+ "171579": {
+  "description": "Sauce, pesto, ready-to-serve, refrigerated",
+  "fdcId": 171579,
+  "per100g": {
+   "carbs_g": 10.09,
+   "fat_g": 37.6,
+   "fiber_g": 1.8,
+   "kcal": 418.0,
+   "protein_g": 9.83,
+   "saturated_fat_g": 7.07,
+   "sodium_mg": 603.0,
+   "sugar_g": 6.33
+  }
+ },
+ "171638": {
+  "description": "Meatballs, frozen, Italian style",
+  "fdcId": 171638,
+  "per100g": {
+   "carbs_g": 8.06,
+   "fat_g": 22.21,
+   "fiber_g": 2.3,
+   "kcal": 286.0,
+   "protein_g": 14.4,
+   "saturated_fat_g": 7.627,
+   "sodium_mg": 666.0,
+   "sugar_g": 3.47
+  }
+ },
+ "172232": {
+  "description": "Basil, fresh",
+  "fdcId": 172232,
+  "per100g": {
+   "carbs_g": 2.65,
+   "fat_g": 0.64,
+   "fiber_g": 1.6,
+   "kcal": 23.0,
+   "protein_g": 3.15,
+   "saturated_fat_g": 0.041,
+   "sodium_mg": 4.0,
+   "sugar_g": 0.3
+  }
+ },
+ "172421": {
+  "description": "Lentils, mature seeds, cooked, boiled, without salt",
+  "fdcId": 172421,
+  "per100g": {
+   "carbs_g": 20.13,
+   "fat_g": 0.38,
+   "fiber_g": 7.9,
+   "kcal": 116.0,
+   "protein_g": 9.02,
+   "saturated_fat_g": 0.053,
+   "sodium_mg": 2.0,
+   "sugar_g": 1.8
+  }
+ },
+ "172475": {
+  "description": "Tofu, raw, firm, prepared with calcium sulfate",
+  "fdcId": 172475,
+  "notMeasured": [
+   "sugar_g"
+  ],
+  "per100g": {
+   "carbs_g": 2.78,
+   "fat_g": 8.72,
+   "fiber_g": 2.3,
+   "kcal": 144.0,
+   "protein_g": 17.27,
+   "saturated_fat_g": 1.261,
+   "sodium_mg": 14.0,
+   "sugar_g": 0.0
+  }
+ },
+ "172688": {
+  "description": "Bread, whole-wheat, commercially prepared",
+  "fdcId": 172688,
+  "per100g": {
+   "carbs_g": 42.71,
+   "fat_g": 3.5,
+   "fiber_g": 6.0,
+   "kcal": 252.0,
+   "protein_g": 12.45,
+   "saturated_fat_g": 0.722,
+   "sodium_mg": 455.0,
+   "sugar_g": 4.34
+  }
+ },
+ "173410": {
+  "description": "Butter, salted",
+  "fdcId": 173410,
+  "per100g": {
+   "carbs_g": 0.06,
+   "fat_g": 81.11,
+   "fiber_g": 0.0,
+   "kcal": 717.0,
+   "protein_g": 0.85,
+   "saturated_fat_g": 51.368,
+   "sodium_mg": 643.0,
+   "sugar_g": 0.06
+  }
+ },
+ "173420": {
+  "description": "Cheese, feta",
+  "fdcId": 173420,
+  "per100g": {
+   "carbs_g": 3.88,
+   "fat_g": 21.49,
+   "fiber_g": 0.0,
+   "kcal": 265.0,
+   "protein_g": 14.21,
+   "saturated_fat_g": 13.3,
+   "sodium_mg": 1139.0,
+   "sugar_g": 0.0
+  }
+ },
+ "173435": {
+  "description": "Cheese, goat, soft type",
+  "fdcId": 173435,
+  "per100g": {
+   "carbs_g": 0.0,
+   "fat_g": 21.08,
+   "fiber_g": 0.0,
+   "kcal": 264.0,
+   "protein_g": 18.52,
+   "saturated_fat_g": 14.575,
+   "sodium_mg": 459.0,
+   "sugar_g": 0.0
+  }
+ },
+ "173473": {
+  "description": "Rosemary, fresh",
+  "fdcId": 173473,
+  "notMeasured": [
+   "sugar_g"
+  ],
+  "per100g": {
+   "carbs_g": 20.7,
+   "fat_g": 5.86,
+   "fiber_g": 14.1,
+   "kcal": 131.0,
+   "protein_g": 3.31,
+   "saturated_fat_g": 2.838,
+   "sodium_mg": 26.0,
+   "sugar_g": 0.0
+  }
+ },
+ "173757": {
+  "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+  "fdcId": 173757,
+  "per100g": {
+   "carbs_g": 27.42,
+   "fat_g": 2.59,
+   "fiber_g": 7.6,
+   "kcal": 164.0,
+   "protein_g": 8.86,
+   "saturated_fat_g": 0.269,
+   "sodium_mg": 7.0,
+   "sugar_g": 4.8
+  }
+ },
+ "173864": {
+  "description": "Ham, sliced, regular (approximately 11% fat)",
+  "fdcId": 173864,
+  "per100g": {
+   "carbs_g": 3.63,
+   "fat_g": 8.8,
+   "fiber_g": 1.3,
+   "kcal": 164.0,
+   "protein_g": 16.6,
+   "saturated_fat_g": 0.5,
+   "sodium_mg": 814.0,
+   "sugar_g": 1.0
+  }
+ },
+ "174034": {
+  "description": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+  "fdcId": 174034,
+  "per100g": {
+   "carbs_g": 0.0,
+   "fat_g": 15.3,
+   "fiber_g": 0.0,
+   "kcal": 256.0,
+   "protein_g": 27.73,
+   "saturated_fat_g": 5.806,
+   "sodium_mg": 89.0,
+   "sugar_g": 0.0
+  }
+ },
+ "174183": {
+  "description": "Fish, anchovy, european, canned in oil, drained solids",
+  "fdcId": 174183,
+  "per100g": {
+   "carbs_g": 0.0,
+   "fat_g": 9.71,
+   "fiber_g": 0.0,
+   "kcal": 210.0,
+   "protein_g": 28.89,
+   "saturated_fat_g": 2.203,
+   "sodium_mg": 3668.0,
+   "sugar_g": 0.0
+  }
+ },
+ "174523": {
+  "description": "Sauce, barbecue",
+  "fdcId": 174523,
+  "per100g": {
+   "carbs_g": 40.77,
+   "fat_g": 0.63,
+   "fiber_g": 0.9,
+   "kcal": 172.0,
+   "protein_g": 0.82,
+   "saturated_fat_g": 0.045,
+   "sodium_mg": 1027.0,
+   "sugar_g": 33.24
+  }
+ },
+ "174527": {
+  "description": "Sauce, ready-to-serve, pepper or hot",
+  "fdcId": 174527,
+  "per100g": {
+   "carbs_g": 1.75,
+   "fat_g": 0.37,
+   "fiber_g": 0.3,
+   "kcal": 11.0,
+   "protein_g": 0.51,
+   "saturated_fat_g": 0.052,
+   "sodium_mg": 2643.0,
+   "sugar_g": 1.26
+  }
+ },
+ "174575": {
+  "description": "Pepperoni, beef and pork, sliced",
+  "fdcId": 174575,
+  "per100g": {
+   "carbs_g": 1.18,
+   "fat_g": 46.28,
+   "fiber_g": 0.0,
+   "kcal": 504.0,
+   "protein_g": 19.25,
+   "saturated_fat_g": 17.708,
+   "sodium_mg": 1582.0,
+   "sugar_g": 0.0
+  }
+ },
+ "174586": {
+  "description": "Sausage, Italian, pork, mild, cooked, pan-fried",
+  "fdcId": 174586,
+  "per100g": {
+   "carbs_g": 1.86,
+   "fat_g": 26.4,
+   "fiber_g": 0.0,
+   "kcal": 324.0,
+   "protein_g": 18.4,
+   "saturated_fat_g": 9.028,
+   "sodium_mg": 801.0,
+   "sugar_g": 1.42
+  }
+ },
+ "174913": {
+  "description": "Bread, Italian",
+  "fdcId": 174913,
+  "per100g": {
+   "carbs_g": 48.11,
+   "fat_g": 2.73,
+   "fiber_g": 2.1,
+   "kcal": 259.0,
+   "protein_g": 9.49,
+   "saturated_fat_g": 0.544,
+   "sodium_mg": 618.0,
+   "sugar_g": 4.69
+  }
+ }
+}

@@ -5,8 +5,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Represents a customizable pizza with a size, crust, toppings,
+ * sauces, sides, and an optional stuffed crust.
+ * Extends Product to reuse common product functionality
+ * while providing pizza-specific pricing and descriptions.
+ */
 public class Pizza extends Product {
-
 
     private Size size;
     private Crust crust;
@@ -15,11 +20,24 @@ public class Pizza extends Product {
     private List<Side> sides;
     private boolean stuffedCrust;
 
-    // this() calls another constructor in the same class
+    /**
+     * Creates a custom pizza with the selected size and crust.
+     *
+     * @param size the selected pizza size
+     * @param crust the selected crust type
+     */
     public Pizza(Size size, Crust crust) {
         this("Custom Pizza", size, crust);
     }
 
+    /**
+     * Initializes a named pizza and its customization options.
+     * Allows subclasses to create pizzas with their own names.
+     *
+     * @param name the name of the pizza
+     * @param size the selected pizza size
+     * @param crust the selected crust type
+     */
     protected Pizza(String name, Size size, Crust crust) {
         super(name);
         this.size = size;
@@ -30,73 +48,149 @@ public class Pizza extends Product {
         this.stuffedCrust = false;
     }
 
-
+    /**
+     * Returns the current pizza size.
+     *
+     * @return the pizza size
+     */
     public Size getSize() {
         return size;
     }
 
+    /**
+     * Returns the selected crust type.
+     *
+     * @return the pizza crust
+     */
     public Crust getCrust() {
         return crust;
     }
 
-    // i use defensive copy
+    /**
+     * Returns a shallow copy of the toppings list to prevent
+     * direct structural changes to the original collection.
+     *
+     * @return a copy of the toppings list
+     */
     public List<Topping> getToppings() {
         return new ArrayList<>(toppings);
     }
 
+    /**
+     * Returns a copy of the selected sauces.
+     *
+     * @return a copy of the sauces list
+     */
     public List<Sauce> getSauces() {
         return new ArrayList<>(sauces);
     }
 
+    /**
+     * Returns a copy of the selected sides.
+     *
+     * @return a copy of the sides list
+     */
     public List<Side> getSides() {
         return new ArrayList<>(sides);
     }
 
+    /**
+     * Checks whether the pizza has a stuffed crust.
+     *
+     * @return true if stuffed crust is selected
+     */
     public boolean isStuffedCrust() {
         return stuffedCrust;
     }
 
-    // Setters
+    /**
+     * Updates the size of the pizza.
+     *
+     * @param size the new pizza size
+     */
     public void setSize(Size size) {
         this.size = size;
     }
 
+    /**
+     * Updates the crust type.
+     *
+     * @param crust the new crust type
+     */
     public void setCrust(Crust crust) {
         this.crust = crust;
     }
 
+    /**
+     * Updates the stuffed crust option.
+     *
+     * @param stuffedCrust whether the crust should be stuffed
+     */
     public void setStuffedCrust(boolean stuffedCrust) {
         this.stuffedCrust = stuffedCrust;
     }
 
-    // Manage toppings
+    /**
+     * Adds a topping to the pizza.
+     *
+     * @param topping the topping to add
+     */
     public void addTopping(Topping topping) {
         toppings.add(topping);
     }
 
+    /**
+     * Removes a topping from the pizza if it is present.
+     *
+     * @param topping the topping to remove
+     */
     public void removeTopping(Topping topping) {
         toppings.remove(topping);
     }
 
-    // Manage sauces
+    /**
+     * Adds a sauce to the pizza.
+     *
+     * @param sauce the sauce to add
+     */
     public void addSauce(Sauce sauce) {
         sauces.add(sauce);
     }
 
+    /**
+     * Removes a sauce from the pizza if it is present.
+     *
+     * @param sauce the sauce to remove
+     */
     public void removeSauce(Sauce sauce) {
         sauces.remove(sauce);
     }
 
-    // Manage sides
+    /**
+     * Adds a side to the pizza.
+     *
+     * @param side the side to add
+     */
     public void addSide(Side side) {
         sides.add(side);
     }
 
+    /**
+     * Removes a side from the pizza if it is present.
+     *
+     * @param side the side to remove
+     */
     public void removeSide(Side side) {
         sides.remove(side);
     }
 
-    // Calculate price using lambda and method reference
+    /**
+     * Calculates the total pizza price by adding the base price
+     * to the cost of all selected toppings.
+     * Uses streams to calculate and combine topping prices.
+     *
+     * @return the total pizza price
+     */
     @Override
     public BigDecimal getPrice() {
 
@@ -107,7 +201,13 @@ public class Pizza extends Product {
         return size.getBasePrice().add(toppingTotal);
     }
 
-    // Generate description using Stream API
+    /**
+     * Generates a formatted description of the pizza,
+     * including its customization options and total price.
+     * Uses streams to combine topping, sauce, and side names.
+     *
+     * @return the complete pizza description
+     */
     @Override
     public String getDescription() {
 
@@ -139,7 +239,10 @@ public class Pizza extends Product {
                 + "Price: $" + getPrice();
     }
 
-    // Pizza size enum
+    /**
+     * Defines the available pizza sizes along with their
+     * dimensions and base prices.
+     */
     public enum Size {
 
         PERSONAL(8, "8.50"),
@@ -149,21 +252,39 @@ public class Pizza extends Product {
         private final int inches;
         private final BigDecimal basePrice;
 
+        /**
+         * Initializes a pizza size with its dimensions and price.
+         *
+         * @param inches the pizza diameter in inches
+         * @param basePrice the starting price of the pizza
+         */
         Size(int inches, String basePrice) {
             this.inches = inches;
             this.basePrice = new BigDecimal(basePrice);
         }
 
+        /**
+         * Returns the pizza diameter.
+         *
+         * @return the diameter in inches
+         */
         public int getInches() {
             return inches;
         }
 
+        /**
+         * Returns the base price of the selected size.
+         *
+         * @return the base price
+         */
         public BigDecimal getBasePrice() {
             return basePrice;
         }
     }
 
-    // Crust enum
+    /**
+     * Defines the available pizza crust options.
+     */
     public enum Crust {
 
         THIN("Thin"),
@@ -173,16 +294,28 @@ public class Pizza extends Product {
 
         private final String displayName;
 
+        /**
+         * Initializes a crust option with its display name.
+         *
+         * @param displayName the customer-friendly crust name
+         */
         Crust(String displayName) {
             this.displayName = displayName;
         }
 
+        /**
+         * Returns the display name of the crust.
+         *
+         * @return the crust display name
+         */
         public String getDisplayName() {
             return displayName;
         }
     }
 
-    // Sauce enum
+    /**
+     * Defines the available pizza sauce options.
+     */
     public enum Sauce {
 
         MARINARA("Marinara"),
@@ -194,16 +327,28 @@ public class Pizza extends Product {
 
         private final String displayName;
 
+        /**
+         * Initializes a sauce option with its display name.
+         *
+         * @param displayName the customer-friendly sauce name
+         */
         Sauce(String displayName) {
             this.displayName = displayName;
         }
 
+        /**
+         * Returns the display name of the sauce.
+         *
+         * @return the sauce display name
+         */
         public String getDisplayName() {
             return displayName;
         }
     }
 
-    // Side enum
+    /**
+     * Defines the available complimentary pizza sides.
+     */
     public enum Side {
 
         RED_PEPPER("Red Pepper"),
@@ -211,10 +356,20 @@ public class Pizza extends Product {
 
         private final String displayName;
 
+        /**
+         * Initializes a side option with its display name.
+         *
+         * @param displayName the customer-friendly side name
+         */
         Side(String displayName) {
             this.displayName = displayName;
         }
 
+        /**
+         * Returns the display name of the side.
+         *
+         * @return the side display name
+         */
         public String getDisplayName() {
             return displayName;
         }
